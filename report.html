@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report a Failed Dish | Rest In Pan</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="report">
+  <main class="page page-report">
+    <nav class="top-nav" aria-label="Page links">
+      <a href="index.html">&#128367; Return to the Entrance Hall</a>
+      <a href="memorial.html">&#129702; Enter the Memorial Hall</a>
+    </nav>
+
+    <h1 class="page-title">File an Incident Report</h1>
+    <p class="page-instruction">Please provide information regarding the deceased dish.</p>
+
+    <form id="incidentForm" class="incident-form">
+      <section class="form-block">
+        <label class="form-label" for="dishName">&#127858; Deceased Dish Name</label>
+        <div class="bracket-field">
+          <span>[</span>
+          <input id="dishName" name="dishName" type="text" autocomplete="off">
+          <span>]</span>
+        </div>
+      </section>
+
+      <section class="form-block">
+        <label class="form-label" for="dishPhoto">&#128247; Upload Last Known Photograph</label>
+        <label class="file-trigger" for="dishPhoto">[Choose File]</label>
+        <input id="dishPhoto" name="dishPhoto" type="file" accept="image/*">
+        <div id="photoPreviewBox" class="photo-preview" aria-live="polite">
+          <img id="photoPreview" alt="">
+        </div>
+      </section>
+
+      <section class="form-block">
+        <label class="form-label" for="deathDate">&#128197; Date of Death</label>
+        <div class="bracket-field">
+          <span>[</span>
+          <input id="deathDate" name="deathDate" type="text" autocomplete="off">
+          <span>]</span>
+        </div>
+      </section>
+
+      <section class="form-block">
+        <p class="form-label">? Cause of Death</p>
+        <div class="radio-group" role="radiogroup" aria-label="Cause of death">
+          <label class="radio-option">
+            <input type="radio" name="cause" value="Burned Beyond Recognition">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span>Burned Beyond Recognition</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="cause" value="Excessive Salt Exposure">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span>Excessive Salt Exposure</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="cause" value="Recipe Negligence">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span>Recipe Negligence</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="cause" value="Overcooked">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span>Overcooked</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="cause" value="Undercooked">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span>Undercooked</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="cause" value="Unknown Circumstances">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span>Unknown Circumstances</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-block">
+        <label class="form-label" for="witnessStatement">&#128065; Witness Statement</label>
+        <div class="bracket-field bracket-field-textarea">
+          <span>[</span>
+          <textarea id="witnessStatement" name="witnessStatement" rows="3"></textarea>
+          <span>]</span>
+        </div>
+      </section>
+
+      <button class="submit-link" type="submit">[ Submit to the Memorial Hall ]</button>
+    </form>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
