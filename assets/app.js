@@ -1,5 +1,6 @@
 const STORAGE_KEY = "restInPanMemorialsV2";
 const OLD_STORAGE_KEY = "restInPanMemorials";
+const REMOVED_DISH_NAMES = ["microwave coffee"];
 
 document.addEventListener("DOMContentLoaded", () => {
   const page = document.body.dataset.page;
@@ -23,8 +24,15 @@ function readMemorials() {
   migrateOldMemorials();
 
   try {
-    const records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    return records.sort((a, b) => {
+    const storedRecords = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    const records = Array.isArray(storedRecords) ? storedRecords : [];
+    const cleanedRecords = removeDeletedMemorials(records);
+
+    if (cleanedRecords.length !== records.length) {
+      saveMemorials(cleanedRecords);
+    }
+
+    return cleanedRecords.sort((a, b) => {
       return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
     });
   } catch {
@@ -34,6 +42,13 @@ function readMemorials() {
 
 function saveMemorials(records) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+}
+
+function removeDeletedMemorials(records) {
+  return records.filter((record) => {
+    const name = String(record.name || "").trim().toLowerCase();
+    return !REMOVED_DISH_NAMES.includes(name);
+  });
 }
 
 function migrateOldMemorials() {
